@@ -4,15 +4,23 @@ import { positive } from "./params.ts";
 import { InvalidInput } from "../types/errors.ts";
 
 export const list: RequestHandler = async (req, res) => {
-  const {authorId, q, sort = "new", limit = "10", page = "1"} = req.query;
-  if (sort !== "new" && sort !== "old" && sort !== "title") throw new InvalidInput("Неизвестная сортировка");
+  const { authorId, q, sort = "new", limit = "10", page = "1" } = req.query;
+  if (sort !== "new" && sort !== "old" && sort !== "title")
+    throw new InvalidInput("Неизвестная сортировка");
   const size = positive(limit, "limit");
   if (size > 50) throw new InvalidInput("limit не может превышать 50");
-  if (q !== undefined && (typeof q !== "string" || q.includes("\0"))) throw new InvalidInput("Некорректный поиск");
-  res.json(await service.list({
-    authorId: authorId === undefined ? undefined : positive(authorId, "authorId"),
-    q: q?.trim(), sort, limit: size, page: positive(page, "page")
-  }));
+  if (q !== undefined && (typeof q !== "string" || q.includes("\0")))
+    throw new InvalidInput("Некорректный поиск");
+  res.json(
+    await service.list({
+      authorId:
+        authorId === undefined ? undefined : positive(authorId, "authorId"),
+      q: q?.trim(),
+      sort,
+      limit: size,
+      page: positive(page, "page"),
+    }),
+  );
 };
 
 export const get: RequestHandler = async (req, res) => {

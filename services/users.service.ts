@@ -28,5 +28,5 @@ export async function update(id: number, patch: Partial<UserInput>) {
 }
 
 export async function remove(id: number) {
-  if (!await users.remove(id)) throw new NotFound("Пользователь не найден");
+  if (!(await users.remove(id))) throw new NotFound("Пользователь не найден");
 }

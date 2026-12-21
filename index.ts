@@ -5,7 +5,7 @@ import express from "express";
 import { handleError, unknownRoute } from "./middleware/errors.ts";
 
 const app = express();
-app.use(express.json({limit:"1mb"}));
+app.use(express.json({ limit: "1mb" }));
 app.use(users);
 app.use(posts);
 app.use(comments);

@@ -4,7 +4,7 @@ import { InvalidInput, NotFound } from "../types/errors.ts";
 import type { CommentInput } from "../types/models.ts";
 
 async function requirePost(postId: number) {
-  if (!await posts.exists(postId)) throw new NotFound("Пост не найден");
+  if (!(await posts.exists(postId))) throw new NotFound("Пост не найден");
 }
 
 export async function list(postId: number) {
@@ -26,5 +26,5 @@ export async function update(id: number, body: string) {
 }
 
 export async function remove(id: number) {
-  if (!await comments.remove(id)) throw new NotFound("Комментарий не найден");
+  if (!(await comments.remove(id))) throw new NotFound("Комментарий не найден");
 }

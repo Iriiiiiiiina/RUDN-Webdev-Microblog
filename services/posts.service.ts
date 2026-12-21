@@ -23,5 +23,5 @@ export async function update(id: number, patch: PostPatch) {
 }
 
 export async function remove(id: number) {
-  if (!await posts.remove(id)) throw new NotFound("Пост не найден");
+  if (!(await posts.remove(id))) throw new NotFound("Пост не найден");
 }
